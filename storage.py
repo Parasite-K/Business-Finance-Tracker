@@ -9,19 +9,26 @@ load_dotenv()
 
 
 def get_connection():
-    
     password = os.getenv("DB_PASSWORD")
     db_name = os.getenv("DB_NAME")
-    return psycopg.connect(dbname= db_name,
-                        user="postgres",  
-                        password = password,
-                        host="localhost") 
-        
+
+    conn = psycopg.connect(
+        dbname=db_name,
+        user="postgres",
+        password=password,
+        host="localhost"
+    )
+
+    print(f"Connected to database: {conn.info.dbname}")
+
+    return conn
+
 
 #transactions
 def load_transactions(
         txn_type = None,
         category = None,
+    search = None,
         project_id = None,
         min_amount = None,
         max_amount = None,
@@ -41,6 +48,10 @@ def load_transactions(
             if category is not None:
                 query += " AND category = %s"
                 params.append(category)
+
+            if search is not None:
+                query += " AND (description ILIKE %s OR category ILIKE %s)"
+                params.extend([f"%{search}%", f"%{search}%"])
 
             if project_id is not None:
                 query += " AND project_id = %s"
@@ -89,6 +100,7 @@ def load_one_transaction(txn_id):
 
 def save_transaction(txn_type, category, description, date, amount, project_id):
     with get_connection() as conn:
+        print("SAVE TRANSACTION DATABASE:", conn.info.dbname)
         with conn.cursor() as cur:
             cur.execute(
                 "INSERT INTO transactions(type, category, description, date, amount, project_id) " \

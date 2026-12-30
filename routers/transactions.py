@@ -50,6 +50,7 @@ def create_transaction(transaction: TransactionCreate):
 def get_transactions(
     type: Literal["income", "expense"] | None = None,
     category: str | None = None,
+    search: str | None = None,
     project_id: int | None = None,
     min_amount: Decimal | None = Query(default=None, ge=0),
     max_amount: Decimal  | None = Query(default=None, ge=0),
@@ -103,6 +104,7 @@ def get_transactions(
     txns, txn_count = load_transactions(
                         txn_type=type,
                         category=matched_category,
+                        search=search,
                         project_id=project_id,
                         min_amount=min_amount,
                         max_amount=max_amount,
