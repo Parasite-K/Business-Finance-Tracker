@@ -10,6 +10,7 @@ def use_test_database(monkeypatch):
         with conn.cursor() as cur:
             cur.execute("SELECT current_database()")
             db_name = cur.fetchone()[0]
+            print("FIXTURE DATABASE:", db_name)
 
     assert db_name == "business_expense_tracker_test", (
         f"Tests are using '{db_name}' instead of the test database!"
