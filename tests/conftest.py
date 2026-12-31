@@ -15,4 +15,3 @@ def use_test_database(monkeypatch):
     assert db_name == "business_expense_tracker_test", (
         f"Tests are using '{db_name}' instead of the test database!"
     )
-

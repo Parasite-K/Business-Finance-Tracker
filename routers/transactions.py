@@ -56,6 +56,8 @@ def get_transactions(
     max_amount: Decimal  | None = Query(default=None, ge=0),
     start_date: date | None = None,
     end_date: date | None = None,
+    sort_by: Literal["date", "amount"] = "date",
+    sort_order: Literal["asc", "desc"] = "desc",
     limit: int = Query(default=20, ge=1, le=100),
     offset: int = Query(default=0, ge=0)
 ):
@@ -110,6 +112,8 @@ def get_transactions(
                         max_amount=max_amount,
                         start_date=start_date,
                         end_date=end_date,
+                        sort_by=sort_by,
+                        sort_order=sort_order,
                         limit=limit,
                         offset=offset
                         ) 

@@ -28,14 +28,25 @@ def get_connection():
 def load_transactions(
         txn_type = None,
         category = None,
-    search = None,
+        search = None,
         project_id = None,
         min_amount = None,
         max_amount = None,
         start_date = None,
         end_date = None,
+        sort_by = None,
+        sort_order = None,
         limit=20,
         offset=0):
+        
+    sort_columns = {
+    "date": "date",
+    "amount": "amount"
+    }
+    sort_directions = {
+    "asc": "ASC",
+    "desc": "DESC"
+    }
     with get_connection() as conn:
         with conn.cursor(row_factory=dict_row) as cur:
             query = "SELECT * FROM transactions WHERE TRUE"
@@ -77,7 +88,11 @@ def load_transactions(
             cur.execute(count_query, params)
             txn_count = cur.fetchone()
 
-            query += " ORDER BY id ASC LIMIT %s OFFSET %s"
+            column = sort_columns.get(sort_by, "date")
+            direction = sort_directions.get(sort_order, "DESC")
+            query += f" ORDER BY {column} {direction}, id ASC"
+
+            query += " LIMIT %s OFFSET %s"
             params.extend([limit, offset])
 
             cur.execute(query, params)
