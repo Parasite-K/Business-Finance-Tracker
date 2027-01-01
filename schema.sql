@@ -15,9 +15,11 @@ CREATE TABLE projects (
     start_date DATE NOT NULL,
     end_date DATE NOT NULL,
     estimated_revenue NUMERIC(12,2) NOT NULL,
+    description TEXT,
     CONSTRAINT check_project_dates
         CHECK (start_date < end_date)
 );
+
 
 CREATE TABLE transactions (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -32,3 +34,24 @@ CREATE TABLE transactions (
     CONSTRAINT check_transaction_amount
         CHECK (amount >= 0)
 );
+
+ALTER TABLE projects
+ADD CONSTRAINT check_estimated_revenue
+CHECK (estimated_revenue >= 0);
+
+
+CREATE INDEX idx_projects_client_id
+ON projects(client_id);
+
+CREATE INDEX idx_transactions_project_id
+ON transactions(project_id);
+
+CREATE INDEX idx_transactions_date
+ON transactions(date);
+
+CREATE INDEX idx_transactions_type_category
+ON transactions(type, category);
+
+
+ALTER TABLE transactions
+ALTER COLUMN description TYPE TEXT;

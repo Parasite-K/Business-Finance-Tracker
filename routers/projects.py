@@ -41,6 +41,7 @@ def get_one_project(project_id: int):
 def create_project(project: ProjectsCreate):
     project_id = save_project(
         project.name,
+        project.description,
         project.client_id,
         project.start_date,
         project.end_date,
@@ -78,6 +79,7 @@ def del_project(project_id: int):
 def edit_project(project_id: int, project: ProjectsUpdate):
     updated = update_project(
         project.name,
+        project.description,
         project.client_id,
         project.start_date,
         project.end_date,

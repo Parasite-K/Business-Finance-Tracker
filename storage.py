@@ -190,31 +190,32 @@ def load_one_project(project_id):
             return project
 
 
-def save_project(project_name, client_id, start_date, end_date, estimated_revenue):
+def save_project(project_name, description, client_id, start_date, end_date, estimated_revenue):
     with get_connection() as conn:
         with conn.cursor() as cur:
             cur.execute(
-                "INSERT INTO projects (name, client_id, start_date, end_date, estimated_revenue) " \
-                "VALUES(%s, %s, %s, %s, %s) " \
+                "INSERT INTO projects (name, description, client_id, start_date, end_date, estimated_revenue) " \
+                "VALUES(%s, %s, %s, %s, %s, %s) " \
                 "RETURNING id",
-                (project_name, client_id, start_date, end_date, estimated_revenue)
+                (project_name, description, client_id, start_date, end_date, estimated_revenue)
                 )
             result = cur.fetchone()
             return result[0]
 
 
-def update_project(project_name, client_id, start_date, end_date, estimated_revenue, edit_id):
+def update_project(project_name, description, client_id, start_date, end_date, estimated_revenue, edit_id):
     with get_connection() as conn:
         with conn.cursor() as cur:
             cur.execute(
                 "UPDATE projects " \
                 "SET name = %s, " \
+                "description = %s, " \
                 "client_id = %s, " \
                 "start_date = %s, " \
                 "end_date = %s, " \
                 "estimated_revenue = %s " \
                 "WHERE id = %s" ,
-                (project_name, client_id, start_date, end_date, estimated_revenue, edit_id)
+                (project_name, description, client_id, start_date, end_date, estimated_revenue, edit_id)
             )
             return cur.rowcount
 
